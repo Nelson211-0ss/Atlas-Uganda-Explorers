@@ -276,12 +276,12 @@ base = '';
 const services = [
   ['family-and-group-tours', 'Family and group tours', 'Itineraries for families and groups of all sizes, arranged so that everyone has something to enjoy.', 'boat-guests', 'tours?who=family', 'See family tours'],
   ['custom-itineraries', 'Custom itineraries and quotes', 'Tell us your dates, interests and budget. We prepare a travel itinerary and a quote for you, in Jinja or further across Uganda.', 'nile-jetty', 'contact', 'Request an itinerary'],
-  ['shuttle', 'Shuttle services', 'Transport for individuals and groups. Send us the pick-up point, destination, date and number of passengers for a quote.', 'words:sky:Tell us where from, where to and how many.', 'contact', 'Ask for a shuttle quote'],
+  ['shuttle', 'Shuttle services', 'Transport for individuals and groups. Send us the pick-up point, destination, date and number of passengers for a quote.', 'shuttle-minibus', 'contact', 'Ask for a shuttle quote'],
   ['team-building', 'Corporate team building', 'A day of structured activities with a professional instructor, outdoor lunch and return transport.', 'team-game', 'packages/corporate-team-building', 'See team building'],
   ['couples', 'Honeymoon and couple trips', 'Quiet cruises, sunsets and time together for honeymoons and anniversaries.', 'sunset-couple', 'contact', 'Plan a couple trip'],
   ['guided-tours', 'Guided tours and safaris', 'Tours with knowledgeable guides, from Jinja to destinations across Uganda.', 'guide-and-guest', 'tours', 'See tours'],
   ['hotels', 'Hotel booking and reservations', 'We help you find and book a place to stay in Jinja, from budget to luxury.', 'resort-path', 'contact', 'Ask about hotels'],
-  ['airport', 'Airport meet and greet', 'Someone to meet you when you land and help you start the journey.', 'words:orange:A friendly face when you land.', 'contact', 'Arrange a meeting'],
+  ['airport', 'Airport meet and greet', 'Someone to meet you when you land and help you start the journey.', 'airport-welcome', 'contact', 'Arrange a meeting'],
 ];
 page({
   file: 'services.html', og: 'boat-guests',

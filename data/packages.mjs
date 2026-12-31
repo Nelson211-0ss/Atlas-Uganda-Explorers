@@ -18,7 +18,7 @@ export const packages = [
     note: 'Smaller groups can book by paying the equivalent of six guests.' },
 
   { slug: 'charity-community-hope-tour', cat: 'culture', name: 'Charity & Community Hope Tour', card: 'Charity and community hope tour',
-    price: 100, unit: perPerson, words: "Bring basic necessities to a children's care institution.", tone: 'brown', transport: true, who: ['solo', 'friends', 'family', 'company'], label: 'Included',
+    price: 100, unit: perPerson, imgs: ['charity-hug', 'charity-handshake', 'charity-donations', 'charity-visit'], transport: true, who: ['solo', 'friends', 'family', 'company'], label: 'Included',
     intro: 'Visit a participating children\'s care institution and bring a pre-arranged donation of basic necessities.',
     about: 'A day built around giving. We arrange the transport, the visit and the donation of basic necessities in advance, so that your contribution is planned with the institution before you arrive.',
     items: ['Transportation', 'Visit to a participating children\'s care institution', 'Pre-arranged donation of basic necessities'],
@@ -79,7 +79,7 @@ export const packages = [
     items: ['Transportation', 'Zip-lining', 'Water cycling', 'Gogolo slide', 'Busowoko Falls experience', 'Water massage', 'Flat-water tubing', 'Quad biking', 'Lunch at Busowoko Falls'] },
 
   { slug: 'white-water-rafting', cat: 'group', name: 'White Water Rafting on the River Nile', card: 'White water rafting, full day',
-    price: 125, unit: perPerson, transport: true, duration: 'P1D', imgs: ['rafting-raft', 'rafting-falls', 'rafting-team', 'rafting-rapid'], who: ['solo', 'friends', 'company'], label: 'Included',
+    price: 125, unit: perPerson, transport: true, duration: 'P1D', imgs: ['rafting-wave', 'rafting-raft', 'rafting-rapids', 'rafting-falls'], who: ['solo', 'friends', 'company'], label: 'Included',
     intro: 'One full day of rafting on the Nile, with meals, photographs and transport from and back to your hotel.',
     about: 'Paddle the Nile for a full day. Breakfast comes before the river, fruit is shared on a break mid-river, and lunch is included. You also get high-quality pictures of the day.',
     items: ['Transport to the starting point and back to your hotel', 'Breakfast', 'Lunch', 'Fruit during a break in the middle of the river', 'High-quality pictures'] },
@@ -98,7 +98,7 @@ export const places = [
 export const homeOrder = ['white-water-rafting', 'eco-adventure-classic', 'family-outing-resort-experience', 'jinja-heritage-tour', 'multi-activity-adventure', 'eco-adventure-mini', 'jinja-market-photography-tour', 'nile-landmarks-waterfalls-family-tour', 'eco-adventure-grand', 'jinja-community-experience', 'corporate-team-building', 'charity-community-hope-tour'];
 
 // The part of a photo to keep in view when it is cropped. Photos not listed keep their centre.
-export const focus = { 'rafting-raft': '50% 60%', 'nile-boat': '60% 50%', 'resort-pool': '50% 60%', 'source-of-the-nile': '50% 66%', 'zipline-platform': '50% 72%', 'waterfall-massage': '50% 62%', 'nile-dam-aerial': '50% 42%', 'falls-sunset': '50% 55%', 'team-tug-of-war': '60% 50%', 'river-tubing': '58% 60%', 'guide-and-guest': '50% 70%', 'river-sunset': '50% 74%', 'boat-guests': '50% 65%', 'rapids-friends': '50% 60%', 'sipi-falls-guide': '50% 65%', 'sipi-falls-banner': '50% 65%', 'sunset-cruise': '50% 65%', 'nile-jetty': '50% 60%', 'boat-cruise-group': '50% 60%', 'water-bike': '50% 40%', 'water-cycling': '50% 32%' };
+export const focus = { 'charity-hug': '55% 35%', 'charity-handshake': '72% 50%', 'charity-donations': '62% 50%', 'charity-visit': '60% 50%', 'rafting-wave': '45% 50%', 'rafting-rapids': '35% 40%', 'airport-welcome': '35% 50%', 'rafting-raft': '50% 60%', 'nile-boat': '60% 50%', 'resort-pool': '50% 60%', 'source-of-the-nile': '50% 66%', 'zipline-platform': '50% 72%', 'waterfall-massage': '50% 62%', 'nile-dam-aerial': '50% 42%', 'falls-sunset': '50% 55%', 'team-tug-of-war': '60% 50%', 'river-tubing': '58% 60%', 'guide-and-guest': '50% 70%', 'river-sunset': '50% 74%', 'boat-guests': '50% 65%', 'rapids-friends': '50% 60%', 'sipi-falls-guide': '50% 65%', 'sipi-falls-banner': '50% 65%', 'sunset-cruise': '50% 65%', 'nile-jetty': '50% 60%', 'boat-cruise-group': '50% 60%', 'water-bike': '50% 40%', 'water-cycling': '50% 32%' };
 
 export const alts = {
   'team-group': 'Team-building group with their banner on a lawn beside the Nile', 'team-tug-of-war': 'Colleagues pulling together in a tug of war', 'team-game': 'Team in yellow headbands working on a ground puzzle', 'team-lawn': 'Large team-building group gathered on a lawn by the river',
@@ -106,4 +106,6 @@ export const alts = {
   'sunset-cruise': 'Guests on a boat cruise at sunset', 'source-of-the-nile': 'Group in life jackets at the Source of the Nile sign in Jinja', 'nile-boat': 'Covered tour boat carrying guests along the river',
   'water-bike': 'Guest riding a water bike', 'rafting-raft': 'Rafting crew in helmets waving from a yellow raft', 'rafting-team': 'Rafting group in helmets and life jackets before the trip', 'river-tubing': 'Guest floating down the river between rocks', 'falls-sunset': 'Waterfall on the river at sunset', 'kayaking': 'Four kayakers raising their arms on the water', 'boat-cruise-group': 'Guests seated along both sides of a cruise boat', 'zipline-platform': 'Two guests in harnesses on a zip-line platform', 'rafting-falls': 'Rafting group with paddles on a rock beside the rapids', 'waterfall-massage': 'Guest smiling under a waterfall', 'water-cycling': 'Two guests in life jackets riding water bikes',
   'nile-jetty': 'Traveller resting on a wooden jetty at the Source of the Nile', 'sipi-falls-guide': 'Guide standing beneath a tall waterfall at Sipi', 'sipi-falls-banner': 'Guide holding a banner in front of Sipi Falls', 'falls-bridge': 'White footbridge above the rapids', 'guide-and-guest': 'Atlas Uganda Explorers guide with a guest beside the rapids', 'rafting-rapid': 'Raft entering white water on the Nile',
+  'rafting-wave': 'Raft crew paddling through a breaking wave', 'rafting-rapids': 'Guide steering a yellow raft of guests through white water', 'shuttle-minibus': 'White minibus parked on a paved yard', 'airport-welcome': 'Atlas Uganda Explorers team member beside a van in an airport car park',
+  'charity-hug': 'Two people hugging outside a house', 'charity-handshake': 'Two people clasping hands and smiling outside a house', 'charity-donations': 'Bananas, pineapples and a box of donations on a patterned mat', 'charity-visit': 'People seated together outdoors, two of them clasping hands',
 };
