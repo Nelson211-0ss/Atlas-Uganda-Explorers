@@ -9,9 +9,10 @@
   $$('.needs-js').forEach((n) => (n.hidden = false));
   $$('input[type=date]').forEach((n) => (n.min = today));
 
+  // Trip filters on the home page and the trips page
   const filters = $('[data-filters]');
   if (filters) {
-    const box = $('[data-cards]'), cards = $$('.card', box), empty = $('[data-empty]');
+    const box = $('[data-cards]'), cards = $$('.card', box), count = $('[data-count]'), all = count.textContent, reset = $('[data-reset]'), go = $('[data-show]');
     const run = (save) => {
       const { cat, who, sort } = Object.fromEntries(new FormData(filters));
       let n = 0;
@@ -23,44 +24,62 @@
       const order = [...cards];
       if (sort) order.sort((a, b) => (a.dataset.price - b.dataset.price) * (sort === 'low' ? 1 : -1));
       box.append(...order);
-      $('[data-count]').textContent = `${n} ${n === 1 ? 'package' : 'packages'}`;
-      empty.hidden = n > 0;
-      if (save) {
+      const trips = `${n} ${n === 1 ? 'trip' : 'trips'}`;
+      count.textContent = cat || who ? `${trips} ${n === 1 ? 'fits' : 'fit'}` : all;
+      reset.hidden = !(cat || who);
+      $('[data-empty]').hidden = n > 0;
+      if (go) go.textContent = n ? `Show ${trips}` : 'See options';
+      if (save && !go) {
         const q = new URLSearchParams(Object.entries({ cat, who, sort }).filter(([, v]) => v)).toString();
         history.replaceState(null, '', location.pathname + (q ? '?' + q : ''));
       }
     };
     const q = new URLSearchParams(location.search);
     filters.hidden = false;
-    for (const k of ['who', 'sort']) if ([...filters[k].options].some((o) => o.value === q.get(k))) filters[k].value = q.get(k);
-    const radio = $$('[name=cat]', filters).find((r) => r.value === q.get('cat'));
-    if (radio) radio.checked = true;
+    for (const f of $$('select', filters)) if ([...f.options].some((o) => o.value === q.get(f.name))) f.value = q.get(f.name);
     filters.addEventListener('change', () => run(true));
-    filters.addEventListener('submit', (ev) => ev.preventDefault());
-    $('[data-reset]').addEventListener('click', () => { filters.reset(); run(true); });
+    filters.addEventListener('submit', (ev) => { ev.preventDefault(); if (filters.dataset.jump) $(filters.dataset.jump).scrollIntoView(); });
+    reset.addEventListener('click', () => { filters.reset(); run(true); $('select', filters).focus(); });
     run();
+  }
+
+  // River stops show one place at a time. A link such as /#busowoko-falls opens on that place.
+  const stops = $$('[data-stop]');
+  if (stops.length) {
+    const open = (id) => {
+      stops.forEach((a) => (a.hash === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+      $$('.panels article').forEach((x) => x.classList.toggle('on', x.id === id));
+    };
+    const linked = () => stops.some((a) => a.hash === location.hash) && (open(location.hash.slice(1)), $('#river').scrollIntoView(), true);
+    stops.forEach((a) => a.addEventListener('click', (ev) => { ev.preventDefault(); open(a.hash.slice(1)); }));
+    addEventListener('hashchange', linked);
+    if (!linked()) open('source-of-the-nile');
   }
 
   const book = $('[data-book]');
   if (book) {
-    const { name, unit } = book.dataset, price = +book.dataset.price, min = +book.dataset.min || 0, bill = !!book.dataset.bill;
-    const n = $('#b-n'), date = $('#b-date'), out = $('[data-total]');
-    const people = () => Math.max(0, Math.floor(+n.value || 0));
-    const cost = () => (unit === 'per person' ? price * (bill ? Math.max(people(), min) : people()) : price);
-    const short = () => min && people() < min;
-    const show = () => {
-      if (!people()) return (out.textContent = '');
-      if (short() && !bill) return (out.textContent = `This tour needs at least ${min} guests. Ask us about joining another group.`);
-      if (!unit) return (out.textContent = `Listed price ${usd(price)}. We confirm it for ${people()} people.`);
-      out.textContent = `Estimated total ${usd(cost())}` + (short() ? `, the price of ${min} guests` : '');
+    const trip = $('#b-trip'), n = $('#b-n'), date = $('#b-date');
+    const read = () => {
+      const d = trip ? trip.selectedOptions[0].dataset : book.dataset, people = Math.max(0, Math.floor(+n.value || 0));
+      const price = +d.price, min = +d.min || 0, short = people < min, each = d.unit === 'per person';
+      if (each && short && !d.bill) return { d, people, label: 'Price', cost: price, note: `per person. This trip needs at least ${min} guests.` };
+      if (!each) return { d, people, label: 'Price', cost: price, note: d.unit ? 'One price for the family.' : 'We confirm the group size this price covers in your quote.' };
+      return { d, people, label: 'Estimated total', sure: true, cost: price * (short ? min : people), note: short ? `This trip is priced for at least ${min} guests, so smaller groups pay for ${min}.` : `${usd(price)} for each person.` };
     };
-    n.addEventListener('input', show);
+    const show = () => {
+      const r = read();
+      $('[data-total-label]').textContent = r.label;
+      $('[data-total]').textContent = usd(r.cost);
+      $('[data-total-note]').textContent = r.note;
+    };
+    $$('[data-step]', book).forEach((b) => b.addEventListener('click', () => { n.value = Math.min(500, Math.max(1, (+n.value || 0) + +b.dataset.step)); show(); }));
+    book.addEventListener('input', show);
     show();
     book.addEventListener('submit', () => {
-      const lines = [`Hello Atlas Uganda Explorers, I would like to book: ${name}.`];
+      const r = read(), lines = [`Hello Atlas Uganda Explorers, I would like to book: ${r.d.name}.`];
       if (date.value) lines.push(`Date: ${day(date.value)}`);
-      if (people()) lines.push(`People: ${people()}`);
-      if (people() && unit && !(short() && !bill)) lines.push(`Estimated total: ${usd(cost())}`);
+      if (r.people) lines.push(`People: ${r.people}`);
+      if (r.sure && r.people) lines.push(`Estimated total: ${usd(r.cost)}`);
       lines.push('Please confirm availability and what is included.');
       book.elements.text.value = lines.join('\n');
     });
@@ -75,6 +94,6 @@
     else open(`https://wa.me/${contact.dataset.wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   });
 
-  // The phone menu is a popover. Close it when the window grows to the desktop layout.
-  matchMedia('(min-width:961px)').addEventListener('change', (m) => m.matches && $('#menu:popover-open')?.hidePopover());
+  const menu = $('[data-menu]');
+  menu.addEventListener('click', () => menu.setAttribute('aria-expanded', $('#menu').classList.toggle('open')));
 })();

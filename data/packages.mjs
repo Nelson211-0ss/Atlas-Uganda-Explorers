@@ -5,20 +5,20 @@ const perPerson = 'per person', perFamily = 'per family';
 
 export const packages = [
   { slug: 'jinja-market-photography-tour', cat: 'culture', name: 'Jinja Local Market & Photography Tour', card: 'Market and photography tour',
-    price: 10, unit: perPerson, art: 'market', who: ['solo', 'friends', 'family'], label: 'Highlights',
+    price: 10, unit: perPerson, words: 'Walk the stalls, meet the traders, take the pictures.', tone: 'sky', who: ['solo', 'friends', 'family'], label: 'Highlights',
     intro: 'A guided walk through a working Jinja market, with time to talk to traders and take photographs.',
     about: 'See how Jinja shops, bargains and trades. Your guide leads you through the stalls, introduces you to local traders and explains the products and merchandise on sale. Bring a camera or a phone.',
     items: ['Guided local market exploration', 'Traditional Ugandan trading culture', 'Local products and merchandise', 'Photography opportunities', 'Guided interaction with local traders'] },
 
   { slug: 'jinja-community-experience', cat: 'culture', name: 'Jinja Local Community Experience', card: 'Local community experience',
-    price: 15, unit: perPerson, min: 6, billMin: true, art: 'community', who: ['friends', 'family', 'company'], label: 'What to expect',
+    price: 15, unit: perPerson, min: 6, billMin: true, words: 'Spend time with a Jinja community, not just near one.', tone: 'orange', who: ['friends', 'family', 'company'], label: 'What to expect',
     intro: 'Spend time with a local community in Jinja, as a group of six or more.',
     about: 'This is a visit for people who want to meet Jinja rather than drive past it. It works well for groups of friends, students and faith groups. Tell us what your group is interested in and we will shape the visit with you.',
     items: ['A local community visit in Jinja', 'A group of at least six paying guests'],
     note: 'Smaller groups can book by paying the equivalent of six guests.' },
 
   { slug: 'charity-community-hope-tour', cat: 'culture', name: 'Charity & Community Hope Tour', card: 'Charity and community hope tour',
-    price: 100, unit: perPerson, art: 'charity', transport: true, who: ['solo', 'friends', 'family', 'company'], label: 'Included',
+    price: 100, unit: perPerson, words: "Bring basic necessities to a children's care institution.", tone: 'brown', transport: true, who: ['solo', 'friends', 'family', 'company'], label: 'Included',
     intro: 'Visit a participating children\'s care institution and bring a pre-arranged donation of basic necessities.',
     about: 'A day built around giving. We arrange the transport, the visit and the donation of basic necessities in advance, so that your contribution is planned with the institution before you arrive.',
     items: ['Transportation', 'Visit to a participating children\'s care institution', 'Pre-arranged donation of basic necessities'],
@@ -39,7 +39,7 @@ export const packages = [
     items: ['Source of the Nile boat cruise', 'Lake Victoria cruise and Jinja Port visit', 'Busowoko Falls experience', 'Water massage safety fees', 'Flat-water tubing', 'Nature walk', 'Busoga cultural dance experience', 'Transportation and entrance fees', 'Listed activity tips and applicable fees'] },
 
   { slug: 'eco-adventure-classic', cat: 'nature', name: 'Jinja Eco-Adventure Classic Package', card: 'Eco-Adventure Classic',
-    price: 100, unit: perPerson, min: 4, transport: true, imgs: ['river-tubing', 'nile-boat', 'waterfall-massage'], who: ['friends', 'family', 'company'], label: 'Included',
+    price: 100, unit: perPerson, min: 4, transport: true, imgs: ['nile-boat', 'river-tubing', 'waterfall-massage'], who: ['friends', 'family', 'company'], label: 'Included',
     intro: 'The Nile, Lake Victoria, Busowoko Falls, tubing and Busoga dance, with whole fish and fries.',
     about: 'Cruise to the Source of the Nile and out to Jinja Port, then spend time at Busowoko Falls with a water massage and flat-water tubing. A plate of whole fish and fries is part of the package.',
     items: ['Source of the Nile boat cruise', 'Lake Victoria cruise and Jinja Port visit', 'Busowoko Falls experience', 'Water massage safety fees', 'Flat-water tubing', 'Nature walk', 'Busoga cultural dance experience', 'Whole fish and fries', 'Transportation and entrance fees', 'Listed activity tips and applicable fees'] },
@@ -85,14 +85,20 @@ export const packages = [
     items: ['Transport to the starting point and back to your hotel', 'Breakfast', 'Lunch', 'Fruit during a break in the middle of the river', 'High-quality pictures'] },
 ];
 
-// Where the packages go. "match" finds the packages that list the place.
+// The stops on the home page's river, in the order the water reaches them. "match" finds the trips that list the place.
 export const places = [
-  { name: 'Source of the Nile', text: 'A boat cruise to where the River Nile leaves Lake Victoria.', match: 'Source of the Nile' },
-  { name: 'Busowoko Falls', text: 'Water massage, flat-water tubing and time by the river.', match: 'Busowoko' },
-  { name: 'Lake Victoria', text: 'Cruises on the lake, some with a visit to Jinja Port.', match: 'Lake Victoria' },
-  { name: 'Itanda Falls', text: 'A second waterfall for families who want to see more of the Nile.', match: 'Itanda' },
-  { name: 'Uganda Railway Museum', text: 'Railway history in Jinja, on the landmarks family tour.', match: 'Railway Museum visit' },
+  { id: 'lake-victoria', name: 'Lake Victoria', text: 'Cruise the lake before the river starts. The Mini, Classic and Grand packages also visit Jinja Port.', short: 'A cruise on the lake, before the river starts.', match: /Lake Victoria/, img: 'boat-cruise-group' },
+  { id: 'source-of-the-nile', name: 'Source of the Nile', text: 'Take a boat to the place where the River Nile leaves Lake Victoria.', match: /Source of the Nile/, img: 'source-of-the-nile' },
+  { id: 'bridge-and-dam', name: 'New Nile Bridge and Nalubaale Dam', text: 'Stop for photographs at the bridge, then visit the dam.', match: /New Nile Bridge|Nalubaale/, img: 'nile-dam-aerial' },
+  { id: 'busowoko-falls', name: 'Busowoko Falls', text: 'Stand under the water, then float the flat stretch on a tube.', short: 'Time at the falls and by the river.', match: /Busowoko/, img: 'rapids-friends' },
+  { id: 'itanda-falls', name: 'Itanda Falls', text: 'A second waterfall, for families who want to see more of the river.', match: /Itanda/, img: 'falls-sunset' },
 ];
+
+// The order of the trips on the home page.
+export const homeOrder = ['white-water-rafting', 'eco-adventure-classic', 'family-outing-resort-experience', 'jinja-heritage-tour', 'multi-activity-adventure', 'eco-adventure-mini', 'jinja-market-photography-tour', 'nile-landmarks-waterfalls-family-tour', 'eco-adventure-grand', 'jinja-community-experience', 'corporate-team-building', 'charity-community-hope-tour'];
+
+// The part of a photo to keep in view when it is cropped. Photos not listed keep their centre.
+export const focus = { 'rafting-raft': '50% 60%', 'nile-boat': '60% 50%', 'resort-pool': '50% 60%', 'source-of-the-nile': '50% 66%', 'zipline-platform': '50% 72%', 'waterfall-massage': '50% 62%', 'nile-dam-aerial': '50% 42%', 'falls-sunset': '50% 55%', 'team-tug-of-war': '60% 50%', 'river-tubing': '58% 60%', 'guide-and-guest': '50% 70%', 'river-sunset': '50% 74%', 'boat-guests': '50% 65%', 'rapids-friends': '50% 60%', 'sipi-falls-guide': '50% 65%', 'sipi-falls-banner': '50% 65%', 'sunset-cruise': '50% 65%', 'nile-jetty': '50% 60%', 'boat-cruise-group': '50% 60%', 'water-bike': '50% 40%', 'water-cycling': '50% 45%' };
 
 export const alts = {
   'team-group': 'Team-building group with their banner on a lawn beside the Nile', 'team-tug-of-war': 'Colleagues pulling together in a tug of war', 'team-game': 'Team in yellow headbands working on a ground puzzle', 'team-lawn': 'Large team-building group gathered on a lawn by the river',
