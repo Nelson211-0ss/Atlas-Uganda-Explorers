@@ -5,7 +5,7 @@ import { crumbsLd, graph, meta } from '@/lib/seo';
 import { site } from '@/lib/site';
 
 const page = { path: '/guides', og: 'nile-jetty', title: 'Jinja Travel Guide | Atlas Uganda Explorers', desc: 'Plan a trip to Jinja, Uganda: what to do, the Source of the Nile, Busowoko and Sipi Falls, the road from Kampala, and the weather month by month.' };
-export const generateMetadata = async () => meta({ ...page, photos: (await getContent()).photos });
+export const generateMetadata = async () => meta({ ...page, ...(await getContent()) });
 
 export default async function Guides() {
   const { packages, photos } = await getContent();

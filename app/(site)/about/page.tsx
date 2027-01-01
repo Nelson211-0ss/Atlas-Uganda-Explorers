@@ -4,7 +4,7 @@ import { getContent } from '@/lib/data';
 import { crumbsLd, graph, meta } from '@/lib/seo';
 
 const page = { path: '/about', og: 'guide-and-guest', title: 'About Atlas Uganda Explorers | Tour Company in Jinja', desc: 'Atlas Uganda Explorers is a tour and travel company based in Jinja City, with nearly a decade of experience across Uganda and East Africa.' };
-export const generateMetadata = async () => meta({ ...page, photos: (await getContent()).photos });
+export const generateMetadata = async () => meta({ ...page, ...(await getContent()) });
 
 const values = [
   ['source-of-the-nile', 'Authentic experiences', "Trips that connect you with Uganda's people, culture and landscapes."],

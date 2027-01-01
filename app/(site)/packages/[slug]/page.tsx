@@ -18,7 +18,7 @@ const load = async ({ params }: Props) => {
   if (!p) notFound();
   const name = p.name.replace(/ Package$/, ''), title = `${name}${/Jinja/.test(name) ? '' : ' in Jinja'}, ${usd(p.price)}`;
   const facts = `${lead(priceText(p))}${p.min_guests && p.min_rule !== 'recommended' ? `, minimum ${p.min_guests} guests` : ''}.`, desc = `${p.intro} ${facts}`.trim();
-  return { p, packages, photos, page: { path: pkgPath(p), photos, og: p.photos[0] ?? 'guide-and-guest', title: title.length <= 48 ? `${title} | Atlas Uganda` : title,
+  return { p, packages, photos, page: { path: pkgPath(p), photos, packages, og: p.photos[0] ?? 'guide-and-guest', title: title.length <= 48 ? `${title} | Atlas Uganda` : title,
     updated: p.updated_at?.slice(0, 10), desc: desc.length <= 140 ? `${desc} Book on WhatsApp.` : desc } };
 };
 export const generateMetadata = async (props: Props): Promise<Metadata> => meta((await load(props)).page);

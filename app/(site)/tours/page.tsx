@@ -7,7 +7,7 @@ import { crumbsLd, graph, listLd, meta } from '@/lib/seo';
 
 const load = async () => {
   const { packages, photos } = await getContent();
-  return { packages, photos, page: { path: '/tours', photos, og: 'nile-boat', title: 'Jinja Tour Packages and Prices | Atlas Uganda Explorers',
+  return { packages, photos, page: { path: '/tours', photos, packages, og: 'nile-boat', title: 'Jinja Tour Packages and Prices | Atlas Uganda Explorers',
     desc: `Compare ${packages.length} tour packages in Jinja, Uganda, from ${fromPrice(packages)}. Nile cruises, rafting, waterfalls, culture, family days and team building.` } };
 };
 export const generateMetadata = async () => meta((await load()).page);

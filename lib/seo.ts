@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 import { absolute, catName, pkgPath } from './format';
 import { guidePath, type Guide } from './guides';
+import { shareImage } from './share';
 import { site } from './site';
 import type { Package, Photos } from './types';
 
 export const orgId = site.url + '/#business';
 
-export function meta({ title, desc, path, photos, og = 'river-tubing' }: { title: string; desc: string; path: string; photos: Photos; og?: string }): Metadata {
-  const photo = photos[og];
-  const images = photo ? [{ url: absolute(photo.share_path), width: 1200, height: 630, alt: photo.alt }] : [];
+export function meta({ title, desc, path, photos, packages }: { title: string; desc: string; path: string; photos: Photos; packages: Package[] }): Metadata {
+  const share = shareImage(path, packages, photos), images = [{ ...share, url: absolute(share.url) }];
   return {
     title, description: desc, alternates: { canonical: site.url + path },
     // Lets search engines show large photos and full-length answers

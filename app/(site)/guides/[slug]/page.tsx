@@ -14,7 +14,7 @@ export const generateStaticParams = () => guides.map(({ slug }) => ({ slug }));
 const load = async ({ params }: Props) => {
   const { slug } = await params, { packages, photos } = await getContent(), g = guides.find((x) => x.slug === slug);
   if (!g) notFound();
-  return { g, packages, photos, page: { path: guidePath(g), photos, og: g.photo, title: g.title, desc: g.desc, updated: g.updated } };
+  return { g, packages, photos, page: { path: guidePath(g), photos, packages, og: g.photo, title: g.title, desc: g.desc, updated: g.updated } };
 };
 export const generateMetadata = async (props: Props): Promise<Metadata> => meta((await load(props)).page);
 

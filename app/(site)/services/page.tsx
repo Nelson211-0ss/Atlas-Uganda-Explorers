@@ -5,7 +5,7 @@ import { crumbsLd, graph, meta, orgId } from '@/lib/seo';
 import { services, site } from '@/lib/site';
 
 const page = { path: '/services', og: 'boat-guests', title: 'Travel Services in Jinja, Uganda | Atlas Uganda Explorers', desc: 'Family tours, custom itineraries, shuttle services, hotel booking, airport meet and greet, honeymoons and corporate team building from Jinja, Uganda.' };
-export const generateMetadata = async () => meta({ ...page, photos: (await getContent()).photos });
+export const generateMetadata = async () => meta({ ...page, ...(await getContent()) });
 
 export default async function Services() {
   const { packages, photos } = await getContent();

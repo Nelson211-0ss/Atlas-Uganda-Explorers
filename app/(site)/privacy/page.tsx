@@ -4,7 +4,7 @@ import { crumbsLd, graph, meta } from '@/lib/seo';
 import { site } from '@/lib/site';
 
 const page = { path: '/privacy', title: 'Privacy | Atlas Uganda Explorers', desc: 'What Atlas Uganda Explorers stores when you send a booking request or visit this website, and how to have it removed.' };
-export const generateMetadata = async () => meta({ ...page, photos: (await getContent()).photos });
+export const generateMetadata = async () => meta({ ...page, ...(await getContent()) });
 
 export default async function Privacy() {
   const { packages } = await getContent();

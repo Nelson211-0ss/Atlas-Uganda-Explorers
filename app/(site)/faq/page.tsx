@@ -5,7 +5,7 @@ import { siteQuestions } from '@/lib/questions';
 import { crumbsLd, faqLd, graph, meta } from '@/lib/seo';
 
 const page = { path: '/faq', og: 'nile-boat', title: 'Jinja Tour Questions: Prices, Booking, Transport | Atlas Uganda', desc: 'Answers about tours in Jinja, Uganda: what they cost, how to book, minimum group sizes, transport, family packages, team building and custom trips.' };
-export const generateMetadata = async () => meta({ ...page, photos: (await getContent()).photos });
+export const generateMetadata = async () => meta({ ...page, ...(await getContent()) });
 
 export default async function Questions() {
   const { packages, photos } = await getContent(), qs = siteQuestions(packages).all;

@@ -30,4 +30,5 @@ Supabase's built-in email only reaches members of the Supabase organization. Con
 - Visitors and booking requests go through database functions (`track`, `track_time`, `request_booking`), which check the input and limit repeats. Booking totals are worked out in the database.
 - Visitor counting uses no cookies and stores no internet addresses. If that changes, update `app/(site)/privacy/page.tsx`.
 - Public pages are built ahead of time. `app/api/refresh` rebuilds them after a dashboard change, and they refresh hourly in any case.
+- The picture shown when a page is shared (WhatsApp, Facebook and so on) is drawn by `app/share/[...file]` from the page's title and first photo. `lib/share.ts` holds the wording for pages that are not packages or guides.
 - Answers on the questions page that mention prices, transport or group sizes are written from the packages in `lib/questions.ts`.

@@ -2,6 +2,8 @@ import type { NextConfig } from 'next';
 
 const config: NextConfig = {
   poweredByHeader: false,
+  // Files the share pictures are drawn from
+  outputFileTracingIncludes: { '/share/[...file]': ['./assets/share/**', './public/images/*.webp'] },
   async headers() {
     return [
       { source: '/:path*', headers: [

@@ -12,7 +12,7 @@ import { places } from '@/lib/site';
 
 const load = async () => {
   const { packages, photos } = await getContent();
-  return { packages, photos, page: { path: '/', photos, og: 'river-tubing', title: 'Jinja Tours, Nile Rafting & Family Trips | Atlas Uganda Explorers',
+  return { packages, photos, page: { path: '/', photos, packages, og: 'river-tubing', title: 'Jinja Tours, Nile Rafting & Family Trips | Atlas Uganda Explorers',
     desc: `Tours in Jinja, Uganda from ${fromPrice(packages)}: Source of the Nile cruises, white water rafting, Busowoko Falls, family days and team building. See all ${packages.length} trips.` } };
 };
 export const generateMetadata = async () => meta((await load()).page);
