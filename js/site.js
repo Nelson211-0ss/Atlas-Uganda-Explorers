@@ -94,6 +94,11 @@
     else open(`https://wa.me/${contact.dataset.wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   });
 
-  const menu = $('[data-menu]');
-  menu.addEventListener('click', () => menu.setAttribute('aria-expanded', $('#menu').classList.toggle('open')));
+  // The header is see-through at the top of the page and solid once you scroll or open the menu
+  const menu = $('[data-menu]'), top = $('[data-top]'), nav = $('#menu');
+  const solid = () => top.classList.toggle('solid', scrollY > 24 || (nav.classList.contains('open') && menu.offsetParent !== null));
+  menu.addEventListener('click', () => { menu.setAttribute('aria-expanded', nav.classList.toggle('open')); solid(); });
+  addEventListener('scroll', solid, { passive: true });
+  addEventListener('resize', solid);
+  solid();
 })();

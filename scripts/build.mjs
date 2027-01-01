@@ -127,7 +127,7 @@ ${index ? `<script type="application/ld+json">${JSON.stringify(graph).replace(/<
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap">
+<header class="top" data-top><div class="wrap">
   <a class="logo" href="${home}">${logo('Atlas Uganda Explorers, home')}</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu>Menu</button>
   <nav id="menu" aria-label="Main">

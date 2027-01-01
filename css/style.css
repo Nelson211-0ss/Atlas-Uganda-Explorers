@@ -2,7 +2,7 @@
 :root{--brown:#3a211d;--yellow:#ffc24d;--orange:#f28a33;--blue:#39c6f3;--deep:#0b5c7a;--pale:#e6f5fc;--mute:#6b4f49;--edge:#8a716b;--r:20px;--ease:cubic-bezier(.2,.8,.2,1);--display:Sansita,Georgia,serif}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:104px;-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--brown);font:400 18px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul{margin:0;padding:0}
 ul{list-style:none}
@@ -41,6 +41,17 @@ label{font-weight:700}
 
 /* header */
 .top{background:#fff}
+/* With scripts on, the header floats over the page and turns solid once you scroll. The logo sits in a white box, as in the footer, because its lettering is black. */
+.js .top{position:fixed;inset:0 0 auto;z-index:5;background:none;transition:background .25s,box-shadow .25s}
+.js .top>.wrap{padding-block:16px 10px}
+.js .top .logo{padding:12px 16px;border-radius:16px;background:#fff}
+.js .top .logo img{height:72px;transition:height .25s var(--ease)}
+.js .top:not(.solid) #menu a[aria-current]{text-decoration-color:currentColor}
+.js .top.solid{background:#fff;box-shadow:0 6px 24px rgb(58 33 29/.14);max-height:100dvh;overflow:auto}
+.js .top.solid>.wrap{padding-block:8px}
+.js .top.solid .logo{padding:0}
+.js .top.solid .logo img{height:60px}
+.js .head,.js .hero{padding-top:134px}
 .top>.wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:14px}
 .logo img{width:auto;height:80px}
 #menu{display:flex;align-items:center;gap:28px;font-weight:600}
@@ -193,7 +204,7 @@ p+.rules{margin-top:18px}
 .where li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:2px 24px;padding-block:12px;border-top:1px solid #d9cbc6}
 .where a{font-weight:700}
 .jump{display:none!important}
-.trip aside{position:sticky;top:20px;padding:14px;border-radius:32px;background:var(--deep)}
+.trip aside{position:sticky;top:96px;padding:14px;border-radius:32px;background:var(--deep)}
 .trip aside h2{margin:18px 22px 20px;font-size:2.25rem;color:#fff}
 
 /* other pages */
@@ -250,6 +261,11 @@ thead th{border-bottom:2px solid var(--brown);line-height:1.4}
 }
 @media(max-width:960px){
  .logo img{height:60px}
+ .js .top>.wrap{padding-top:12px}
+ .js .top .logo{padding:10px 12px}
+ .js .top .logo img{height:54px}
+ .js .top.solid .logo img{height:52px}
+ .js .head,.js .hero{padding-top:102px}
  .js .menu-btn{display:block}
  #menu{flex-basis:100%;flex-wrap:wrap}
  .js #menu:not(.open){display:none}
