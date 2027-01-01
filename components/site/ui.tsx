@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { noteText, pkgPath, unitText, usd, wa } from '@/lib/format';
+import { guidePath, type Guide } from '@/lib/guides';
 import type { Package, Photos } from '@/lib/types';
 
 const paths = {
@@ -36,6 +37,12 @@ export const Card = ({ p, photos, intro }: { p: Package; photos: Photos; intro?:
     </Link>
   </article>
 );
+
+export const GuideCard = ({ g, photos }: { g: Guide; photos: Photos }) => (
+  <article className="card"><Link href={guidePath(g)}><div className="card-pic"><Pic id={g.photo} photos={photos} sizes="(max-width:640px) 240px, 420px" /></div><div className="card-text"><h3>{g.name}</h3><p className="intro">{g.answer.split('. ')[0].replace(/\.?$/, '.')}</p></div></Link></article>
+);
+// Text with links written as [words](/address)
+export const Rich = ({ t }: { t: string }) => <>{t.split(/(\[[^\]]+\]\([^)]+\))/).map((x, i) => { const m = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(x); return m ? <Link key={i} href={m[2]}>{m[1]}</Link> : x; })}</>;
 
 export const Faq = ({ qs }: { qs: [string, string][] }) => <div className="faq">{qs.map(([q, a]) => <details key={q}><summary>{q}<i aria-hidden="true" /></summary><p>{a}</p></details>)}</div>;
 

@@ -5,6 +5,7 @@ import { BookForm } from '@/components/site/forms';
 import { Card, Crumbs, Faq, Icon, JsonLd, Pic } from '@/components/site/ui';
 import { getContent } from '@/lib/data';
 import { lead, noteText, pkgPath, priceText, unitText, usd } from '@/lib/format';
+import { guideForPlace, guidePath, guidesFor } from '@/lib/guides';
 import { packageQuestions } from '@/lib/questions';
 import { crumbsLd, faqLd, graph, meta, tripLd } from '@/lib/seo';
 import { places } from '@/lib/site';
@@ -15,15 +16,16 @@ export const generateStaticParams = async () => (await getContent()).packages.ma
 const load = async ({ params }: Props) => {
   const { slug } = await params, { packages, photos } = await getContent(), p = packages.find((x) => x.slug === slug);
   if (!p) notFound();
-  const title = `${p.name.replace(/ Package$/, '')}, ${usd(p.price)}`;
+  const name = p.name.replace(/ Package$/, ''), title = `${name}${/Jinja/.test(name) ? '' : ' in Jinja'}, ${usd(p.price)}`;
+  const facts = `${lead(priceText(p))}${p.min_guests && p.min_rule !== 'recommended' ? `, minimum ${p.min_guests} guests` : ''}.`, desc = `${p.intro} ${facts}`.trim();
   return { p, packages, photos, page: { path: pkgPath(p), photos, og: p.photos[0] ?? 'guide-and-guest', title: title.length <= 48 ? `${title} | Atlas Uganda` : title,
-    desc: `${p.intro} ${lead(priceText(p))}${p.min_guests && p.min_rule !== 'recommended' ? `, minimum ${p.min_guests} guests` : ''}. Book on WhatsApp.`.trim() } };
+    updated: p.updated_at?.slice(0, 10), desc: desc.length <= 140 ? `${desc} Book on WhatsApp.` : desc } };
 };
 export const generateMetadata = async (props: Props): Promise<Metadata> => meta((await load(props)).page);
 
 export default async function PackagePage(props: Props) {
   const { p, packages, photos, page } = await load(props);
-  const qs = packageQuestions(p), pics = p.photos.length > 0;
+  const qs = packageQuestions(p, packages), reads = guidesFor(p), pics = p.photos.length > 0;
   const stops = places.filter((pl) => p.items.some((i) => pl.match.test(i)));
   const related = [...packages.filter((q) => q !== p && q.category === p.category), ...packages.filter((q) => q.category !== p.category && q.who.some((w) => p.who.includes(w)))].slice(0, 3);
   return <>
@@ -37,8 +39,9 @@ export default async function PackagePage(props: Props) {
           <ul className={`rules${p.items.length > 5 ? ' split' : ''}`}>{p.items.map((i) => <li key={i}>{i}</li>)}</ul></>}
         {p.note && <p className="note"><b>Good to know.</b> {p.note}</p>}
         {p.extra && <><h2>{p.extra.title}</h2><p>{p.extra.text}</p><ul className="rules split">{p.extra.items.map((i) => <li key={i}>{i}</li>)}</ul></>}
-        {stops.length > 0 && <><h2>Where it stops</h2><ul className="where">{stops.map((pl) => <li key={pl.id}><Link href={`/#${pl.id}`}>{pl.name}</Link><span>{pl.short || pl.text}</span></li>)}</ul></>}
+        {stops.length > 0 && <><h2>Where it stops</h2><ul className="where">{stops.map((pl) => <li key={pl.id}><Link href={guideForPlace[pl.id] ? `/guides/${guideForPlace[pl.id]}` : `/#${pl.id}`}>{pl.name}</Link><span>{pl.short || pl.text}</span></li>)}</ul></>}
         <h2>Questions about this trip</h2><Faq qs={qs} />
+        {reads.length > 0 && <><h2>Read before you come</h2><ul className="where">{reads.map((g) => <li key={g.slug}><Link href={guidePath(g)}>{g.name}</Link><span>{g.desc}</span></li>)}</ul></>}
       </div>
       <aside id="book"><h2>Book this trip</h2><BookForm packages={[p]} /></aside>
     </div></section>

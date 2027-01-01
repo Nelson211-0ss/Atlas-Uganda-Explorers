@@ -14,7 +14,7 @@ const values = [
 export default async function About() {
   const { packages, photos } = await getContent();
   return <>
-    <JsonLd data={graph(packages, page, [crumbsLd([['Home', '/'], ['About', '/about']])])} />
+    <JsonLd data={graph(packages, { ...page, photos }, [crumbsLd([['Home', '/'], ['About', '/about']])])} />
     <HeadBand title="A Jinja company, showing you Jinja" text="Atlas Uganda Explorers is a full-service tour and travel company based in Jinja City, with nearly a decade of experience across Uganda and East Africa." crumb="About" />
     <section className="band"><div className="wrap two"><div className="shot"><Pic id="sipi-falls-banner" photos={photos} sizes="(max-width:860px) 92vw, 520px" /></div><div><h2>What we do</h2><p>We were set up to show visitors Uganda&apos;s culture, nature and communities. Today we host local and international travellers: individuals, couples, families, students, faith groups and companies.</p><p>Each trip is planned around the people on it. You can choose one of our {packages.length} packages, or ask for an itinerary of your own.</p><Link className="more" href="/tours">See trips and prices <Icon n="arrow" /></Link></div></div></section>
     <section className="band deep"><div className="wrap"><p className="mission">Our mission is to provide authentic, memorable and responsible tourism experiences that celebrate Uganda&apos;s natural beauty and cultural heritage while contributing to local conservation and community development.</p></div></section>

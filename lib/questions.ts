@@ -31,12 +31,36 @@ export function siteQuestions(ps: Package[]) {
 }
 
 const proper = /^(Source|Lake|Busowoko|Busoga|Gogolo|Uganda|New Nile|Nalubaale|Itanda|Jinja)/;
-export function packageQuestions(p: Package): QA[] {
+const suits: Record<string, string> = { solo: 'people travelling alone or as two', friends: 'groups of friends', family: 'families', company: 'company groups' };
+const wet = 'Swimwear, a towel, dry clothes, shoes with grip, sunscreen and a waterproof pouch for your phone.';
+// Questions that only make sense for one trip
+function ownQuestions(p: Package, ps: Package[]): QA[] {
+  const names = (xs: Package[]) => list(xs.map((x) => the(x)));
+  if (p.slug === 'white-water-rafting') return [
+    ['How hard are the rapids near Jinja?', 'The Nile near Jinja is known for big water, with rapids up to grade five and calm stretches between them. Tell us how experienced your group is and we will talk you through the day.'],
+    ['Do I need to know how to swim?', 'Tell us before you book if anyone cannot swim, is under 18, is pregnant or has a medical condition. We will tell you whether this trip is right for them.'],
+    ['What should I bring?', 'Swimwear or quick-drying clothes, secure shoes, sunscreen and dry clothes for afterwards.'],
+  ];
+  if (p.slug.startsWith('eco-')) {
+    const others = ps.filter((x) => x !== p && x.slug.startsWith('eco-'));
+    const diff = others.map((x) => { const only = x.items.filter((i) => !p.items.includes(i) && !/fees|Transportation/.test(i)).map((i) => (proper.test(i) ? i : i.charAt(0).toLowerCase() + i.slice(1))); return only.length ? `${the(x)} adds ${list(only)}` : ''; }).filter(Boolean);
+    return [['What should I bring?', wet], ...(others.length ? [['How does it compare with the other eco-adventure packages?', `The others are ${names(others)}.${diff.length ? ` Compared with this one, ${list(diff)}. Prices are side by side on our trips page.` : ''}`] as QA] : [])];
+  }
+  if (p.slug === 'multi-activity-adventure') return [['What should I bring?', `${wet} Wear closed shoes for the zip-line and quad bikes.`]];
+  if (p.slug === 'nile-landmarks-waterfalls-family-tour') return [['Can we swim at the falls?', 'Not at Itanda Falls, where the currents are dangerous. At Busowoko Falls, get in only where a guide tells you.']];
+  if (p.slug === 'corporate-team-building') return [['What do you need from us for a quote?', 'Your date, the number of people, where you are travelling from and what you want the team to get out of the day.']];
+  if (p.slug === 'jinja-market-photography-tour') return [['Can I photograph people at the market?', 'Ask first. Your guide introduces you to the traders, which makes asking easier.']];
+  return [];
+}
+export function packageQuestions(p: Package, ps: Package[]): QA[] {
   const what = `costs ${priceText(p)}`;
   return [
     [`How much does the ${p.name} cost?`, `The ${p.name} ${what}.${p.min_guests ? (p.min_rule === 'recommended' ? ` We recommend a group of at least ${p.min_guests}.` : ` The minimum is ${p.min_guests} guests.`) : ''}${p.unit === 'booking' ? ' Tell us how many people are coming and we will confirm the group size this price covers.' : ''}`],
     ...(p.items.length ? [[p.label === 'Included' ? 'What is included?' : 'What will we do?', `${p.label === 'Included' ? 'The package includes' : 'The highlights are'}: ${list(p.items.map((i) => (proper.test(i) ? i : i.charAt(0).toLowerCase() + i.slice(1))))}.`] as QA] : []),
     ...(p.min_guests && p.min_rule === 'pay_minimum' ? [[`Can we book with fewer than ${p.min_guests} people?`, `Yes. A smaller group can book by paying the equivalent of ${p.min_guests} guests, which is ${usd(p.min_guests * p.price)}.`] as QA] : []),
     ...(p.transport ? [['Is transport included?', p.slug === 'white-water-rafting' ? 'Yes. We take you to the starting point and return you to your hotel.' : 'Yes. Transport is part of this package. Tell us where you are staying when you book.'] as QA] : []),
+    ...ownQuestions(p, ps),
+    ...(p.who.length ? [['Who is this trip for?', `It suits ${list(p.who.map((w) => suits[w]).filter(Boolean))}.`] as QA] : []),
+    ['How do I book this trip?', `Send your date and group size with the form on this page, or message ${site.phone} on WhatsApp. We confirm the price and what is included before you commit.`],
   ];
 }

@@ -6,6 +6,6 @@ export type Package = {
   min_guests: number | null; min_rule: 'required' | 'pay_minimum' | 'recommended';
   label: string; intro: string; about: string; items: string[]; note: string; extra: Extra | null;
   who: string[]; transport: boolean; photos: string[]; tile_words: string; tile_tone: 'sky' | 'orange' | 'brown';
-  published: boolean; position: number; home_position: number;
+  published: boolean; updated_at?: string; position: number; home_position: number;
 };
 export type Photos = Record<string, Photo>;

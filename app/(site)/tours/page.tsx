@@ -29,9 +29,9 @@ export default async function Tours() {
     <section className="band" id="beyond-jinja"><div className="wrap">
       <div className="title"><h2>Beyond Jinja</h2><p>These trips are planned around your dates, group size and budget. Ask for a quote.</p></div>
       <div className="trio">
-        <article id="sipi-falls"><div className="shot"><Pic id="sipi-falls-guide" photos={photos} sizes="(max-width:860px) 92vw, 400px" /></div><h3>Sipi Falls</h3><p>Hike to the three waterfalls of Sipi on the slopes of Mount Elgon. Add a coffee tour, caves, the King&apos;s Viewpoint over the Karamoja plains, or abseiling on the highest fall.</p></article>
+        <article id="sipi-falls"><div className="shot"><Pic id="sipi-falls-guide" photos={photos} sizes="(max-width:860px) 92vw, 400px" /></div><h3>Sipi Falls</h3><p>Hike to the three waterfalls of Sipi on the slopes of Mount Elgon. Add a coffee tour, caves, the King&apos;s Viewpoint over the Karamoja plains, or abseiling on the highest fall.</p><Link className="more" href="/guides/sipi-falls">Sipi Falls guide <Icon n="arrow" /></Link></article>
         <article id="mount-elgon"><div className="shot"><Pic id="sipi-falls-banner" photos={photos} sizes="(max-width:860px) 92vw, 400px" /></div><h3>Mount Elgon</h3><p>Guided hiking and summit expeditions with camping, wildlife and mountain views around Kapchorwa.</p></article>
-        <article id="activities"><div className="shot"><Pic id="kayaking" photos={photos} sizes="(max-width:860px) 92vw, 400px" /></div><h3>More in Jinja</h3><p>Ask us to add bungee jumping, kayaking, horse riding, jet skiing, sport fishing, a water slide, tubing in white water, or a getaway to Samuka Island.</p></article>
+        <article id="activities"><div className="shot"><Pic id="kayaking" photos={photos} sizes="(max-width:860px) 92vw, 400px" /></div><h3>More in Jinja</h3><p>Ask us to add bungee jumping, kayaking, horse riding, jet skiing, sport fishing, a water slide, tubing in white water, or a getaway to Samuka Island.</p><Link className="more" href="/guides/things-to-do-in-jinja">Things to do in Jinja <Icon n="arrow" /></Link></article>
       </div>
       <a className="btn dark" href={wa('Hello Atlas Uganda Explorers, I would like a customised itinerary and quote.')} target="_blank" rel="noopener">Request a custom quote</a>
     </div></section>
