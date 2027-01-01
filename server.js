@@ -16,6 +16,9 @@ const mimeTypes = {
   '.gif': 'image/gif',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
+  '.webp': 'image/webp',
+  '.xml': 'application/xml',
+  '.txt': 'text/plain; charset=utf-8',
 };
 
 const server = http.createServer((req, res) => {
@@ -25,6 +28,9 @@ const server = http.createServer((req, res) => {
     requestedPath = '/index.html';
   }
 
+  // Cloudflare Pages serves /tours from tours.html, so do the same locally
+  if (!path.extname(requestedPath)) requestedPath += '.html';
+
   const filePath = path.join(publicDir, requestedPath);
   const ext = path.extname(filePath).toLowerCase();
   const contentType = mimeTypes[ext] || 'application/octet-stream';
@@ -33,7 +39,7 @@ const server = http.createServer((req, res) => {
     if (err) {
       if (err.code === 'ENOENT') {
         res.writeHead(404, { 'Content-Type': 'text/html' });
-        res.end('<h1>404 Not Found</h1>');
+        res.end(fs.readFileSync(path.join(publicDir, '404.html')));
       } else {
         res.writeHead(500, { 'Content-Type': 'text/plain' });
         res.end('Internal Server Error');
