@@ -280,7 +280,7 @@ const services = [
   ['team-building', 'Corporate team building', 'A day of structured activities with a professional instructor, outdoor lunch and return transport.', 'team-game', 'packages/corporate-team-building', 'See team building'],
   ['couples', 'Honeymoon and couple trips', 'Quiet cruises, sunsets and time together for honeymoons and anniversaries.', 'sunset-couple', 'contact', 'Plan a couple trip'],
   ['guided-tours', 'Guided tours and safaris', 'Tours with knowledgeable guides, from Jinja to destinations across Uganda.', 'guide-and-guest', 'tours', 'See tours'],
-  ['hotels', 'Hotel booking and reservations', 'We help you find and book a place to stay in Jinja, from budget to luxury.', 'resort-path', 'contact', 'Ask about hotels'],
+  ['hotels', 'Hotel booking and reservations', 'We help you find and book a place to stay in Jinja, from budget to luxury.', 'hotel-courtyard', 'contact', 'Ask about hotels'],
   ['airport', 'Airport meet and greet', 'Someone to meet you when you land and help you start the journey.', 'airport-welcome', 'contact', 'Arrange a meeting'],
 ];
 page({
