@@ -16,6 +16,7 @@ const config: NextConfig = {
   async redirects() {
     return [
       { source: '/index.html', destination: '/', permanent: true },
+      { source: '/favicon.svg', destination: '/favicon.png', permanent: true },
       { source: '/packages/:slug.html', destination: '/packages/:slug', permanent: true },
       { source: '/:page(tours|services|about|faq|contact).html', destination: '/:page', permanent: true },
       // The Vercel test address shows the same pages, so send visitors and search engines to the real one. The dashboard stays reachable.
