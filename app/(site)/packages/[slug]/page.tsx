@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { BookForm } from '@/components/site/forms';
-import { Card, Crumbs, Faq, Icon, JsonLd, Pic } from '@/components/site/ui';
+import { Card, Crumbs, Faq, GoogleRating, Icon, JsonLd, Pic } from '@/components/site/ui';
 import { getContent } from '@/lib/data';
 import { lead, noteText, pkgPath, priceText, unitText, usd } from '@/lib/format';
 import { guideForPlace, guidePath, guidesFor } from '@/lib/guides';
@@ -43,7 +43,7 @@ export default async function PackagePage(props: Props) {
         <h2>Questions about this trip</h2><Faq qs={qs} />
         {reads.length > 0 && <><h2>Read before you come</h2><ul className="where">{reads.map((g) => <li key={g.slug}><Link href={guidePath(g)}>{g.name}</Link><span>{g.desc}</span></li>)}</ul></>}
       </div>
-      <aside id="book"><h2>Book this trip</h2><BookForm packages={[p]} /></aside>
+      <aside id="book"><h2>Book this trip</h2><GoogleRating /><BookForm packages={[p]} /></aside>
     </div></section>
     {related.length > 0 && <section className="band tint"><div className="wrap"><div className="title"><h2>You may also like</h2><Link className="more" href="/tours">All trips <Icon n="arrow" /></Link></div><div className="cards three">{related.map((q) => <Card key={q.slug} p={q} photos={photos} />)}</div></div></section>}
   </>;

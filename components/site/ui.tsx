@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { noteText, pkgPath, unitText, usd, wa } from '@/lib/format';
 import { guidePath, type Guide } from '@/lib/guides';
+import { site } from '@/lib/site';
 import type { Package, Photos } from '@/lib/types';
 
 const paths = {
@@ -24,6 +25,10 @@ export function Pic({ id, photos, sizes = '100vw', alt, eager = false }: { id: s
   return <img src={src(big)} srcSet={p.widths.map((w) => `${src(w)} ${w}w`).join(', ')} sizes={sizes} width={big} height={Math.round((big * p.height) / p.width)}
     alt={alt ?? p.alt} style={{ objectPosition: p.focus }} {...(eager ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const, decoding: 'async' as const })} />;
 }
+
+export const GoogleRating = () => (
+  <a className="rated" href={site.google.url} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z" /></svg><span><b>{site.google.rating} out of 5</b> from {site.google.reviews} Google reviews, {site.google.checked}</span></a>
+);
 
 export const Words = ({ p }: { p: Package }) => <span className={`words ${p.tile_tone}`}>{p.tile_words || p.card_title}</span>;
 

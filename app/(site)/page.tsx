@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { BookForm } from '@/components/site/forms';
 import { River } from '@/components/site/river';
 import { Trips } from '@/components/site/trips';
-import { Faq, GuideCard, Icon, JsonLd, Pic } from '@/components/site/ui';
+import { Faq, GoogleRating, GuideCard, Icon, JsonLd, Pic } from '@/components/site/ui';
 import { getContent } from '@/lib/data';
 import { fromPrice, inHomeOrder, pkgPath, usd } from '@/lib/format';
 import { siteQuestions } from '@/lib/questions';
@@ -32,7 +32,7 @@ export default async function Home() {
       <div><h2>Get the whole office pulling</h2><p className="lead">Return transport, an instructor, team activities, lunch outdoors and a surprise gift for everyone. For companies, NGOs, banks and institutions.</p><p className="big">{usd(team.price)}</p><p>We confirm the group size this covers in your quote.</p><Link className="btn dark" href={pkgPath(team)}>See the team day</Link></div>
     </section>}
     <section className="band"><div className="wrap two">
-      <div><h2>We live here. Let us show you round.</h2><p className="lead">Atlas Uganda Explorers is based in Jinja City, with nearly a decade of trips across Uganda and East Africa. We plan for individuals, couples, families and organisations, and shape each trip to the people on it.</p><p className="lead">Come and find us in the Royal Park Hotel Building, opposite Jinja Central Market.</p><Link className="more" href="/about">More about us <Icon n="arrow" /></Link></div>
+      <div><h2>We live here. Let us show you round.</h2><p className="lead">Atlas Uganda Explorers is based in Jinja City, with nearly a decade of trips across Uganda and East Africa. We plan for individuals, couples, families and organisations, and shape each trip to the people on it.</p><p className="lead">Come and find us in the Royal Park Hotel Building, opposite Jinja Central Market.</p><GoogleRating /><Link className="more" href="/about">More about us <Icon n="arrow" /></Link></div>
       <div className="shot"><Pic id="guide-and-guest" photos={photos} sizes="(max-width:900px) 92vw, 580px" /></div>
     </div></section>
     <section className="band"><div className="wrap"><div className="title"><h2>Plan your time in Jinja</h2><Link className="more" href="/guides">All guides <Icon n="arrow" /></Link></div><div className="cards three">{guides.slice(0, 3).map((g) => <GuideCard key={g.slug} g={g} photos={photos} />)}</div></div></section>

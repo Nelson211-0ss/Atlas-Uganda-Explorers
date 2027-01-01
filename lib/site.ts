@@ -9,7 +9,9 @@ export const site = {
   street: 'Plot 32/34 Kutch Road East, Ground Floor, Royal Park Hotel Building',
   landmark: 'Opposite Jinja Central Market, next to Jinja Taxi Park',
   city: 'Jinja',
-  map: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Royal Park Hotel, Kutch Road East, Jinja, Uganda'),
+  map: 'https://www.google.com/maps?cid=2876403368028462159',
+  // The Google Business Profile. Copy the rating and count from it as they are, and change the month when you do.
+  google: { url: 'https://www.google.com/maps?cid=2876403368028462159', rating: '4.9', reviews: 7, checked: 'January 2027' },
   // Add full profile addresses here and they appear in the footer and in the search data.
   social: [] as string[],
 };
