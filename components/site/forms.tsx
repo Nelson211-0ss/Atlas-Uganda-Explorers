@@ -1,7 +1,7 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { estimate, longDay, noteText, priceText, unitText, usd } from '@/lib/format';
+import { estimate, longDay, noteText, priceText, unitText, usd, wa } from '@/lib/format';
 import { site } from '@/lib/site';
 import { newReference, saveRequest, type Request } from '@/lib/track';
 import type { Package } from '@/lib/types';
@@ -27,16 +27,19 @@ function useSend() {
   };
   return { sent, send };
 }
-const Result = ({ sent }: { sent: Sent }) => (
-  <div role="status" className="result">{sent && sent.state !== 'saving' && <p>
-    {sent.state === 'saved' ? <><b>Request received.</b> Your reference is {sent.reference}. We reply to confirm the date and price.</> : <><b>We could not save your request here.</b> Please send the message so that it reaches us.</>}
+function Result({ sent }: { sent: Sent }) {
+  const box = useRef<HTMLDivElement>(null), done = !!sent && sent.state !== 'saving';
+  // People come back from WhatsApp to this page, so make sure the answer is on screen.
+  useEffect(() => { if (done) box.current?.scrollIntoView({ block: 'center' }); }, [done]);
+  return <div role="status" className="result" ref={box}>{sent && sent.state !== 'saving' && <p>
+    {sent.state === 'saved' ? <><b>Request received.</b> Your reference is {sent.reference}. Press send in {sent.channel === 'email' ? 'your email app' : 'WhatsApp'} too, so that we see it sooner.</> : <><b>We could not save your request here.</b> Please send the message so that it reaches us.</>}
     {' '}<a href={sent.href} target="_blank" rel="noopener">Open the {sent.channel === 'email' ? 'email' : 'WhatsApp message'} again</a>
-  </p>}</div>
-);
+  </p>}</div>;
+}
 
 const Person = ({ id }: { id: string }) => <>
   <div><label htmlFor={`${id}-name`}>Your name</label><input id={`${id}-name`} name="name" autoComplete="name" maxLength={120} required /></div>
-  <div><label htmlFor={`${id}-contact`}>Phone or email</label><input id={`${id}-contact`} name="contact" autoComplete="tel" minLength={5} maxLength={160} required /></div>
+  <div><label htmlFor={`${id}-contact`}>Phone or email</label><input id={`${id}-contact`} name="contact" autoComplete="tel" minLength={5} maxLength={160} required aria-describedby={`${id}-hint`} /><small className="fine" id={`${id}-hint`}>Start a phone number with your country code, like +44 or +256.</small></div>
 </>;
 const Privacy = () => <>We use your details only to answer your request. See <Link href="/privacy">how we handle them</Link>.</>;
 
@@ -68,7 +71,8 @@ export function BookForm({ packages }: { packages: Package[] }) {
       <button className="btn" type="submit" value="whatsapp"><Icon n="chat" />Send on WhatsApp</button>
       <button className="btn line" type="submit" value="email"><Icon n="mail" />Send by email</button>
       <Result sent={sent} />
-      <p className="fine">Your message opens written out, ready to send. Nothing is booked until we confirm the date and price. <Privacy /></p>
+      <div className="next-steps"><b>What happens next</b><ol><li>Your message opens written out. Press send.</li><li>We reply to confirm the date, the price and what is included.</li><li>You decide. Nothing is booked before that, and you do not pay on this website.</li></ol></div>
+      <p className="fine">Not ready to book? <a href={wa(`Hello ${site.name}, I have a question about: ${p.name}.`)} target="_blank" rel="noopener">Ask a question on WhatsApp</a>. <Privacy /></p>
     </form>
   );
 }

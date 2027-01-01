@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ContactBand, Crumbs, Faq, GuideCard, Icon, JsonLd, Pic, Rich } from '@/components/site/ui';
 import { getContent } from '@/lib/data';
-import { pkgPath, priceText } from '@/lib/format';
+import { fromPrice, pkgPath, priceText, wa } from '@/lib/format';
 import { guidePath, guides } from '@/lib/guides';
 import { crumbsLd, faqLd, graph, guideLd, meta } from '@/lib/seo';
 
@@ -28,12 +28,13 @@ export default async function GuidePage(props: Props) {
     <section className="band"><div className="wrap trip guide">
       <div>
         <p className="answer"><b>In short</b>{g.answer}</p>
+        <div className="row guide-go">{trips.length > 0 && <a className="btn" href="#go">See {trips.length === 1 ? 'the trip' : `${trips.length} trips`} from {fromPrice(trips)}</a>}<a className="btn line" href={wa(`Hello Atlas Uganda Explorers, I read your guide "${g.name}" and would like to plan a trip.`)} target="_blank" rel="noopener"><Icon n="chat" />Ask us on WhatsApp</a></div>
         {g.sections.map((s) => <section key={s.h}><h2>{s.h}</h2>
           {s.text.map((t) => <p key={t}><Rich t={t} /></p>)}
           {s.table && <div className="scroll"><table><thead><tr>{s.table.head.map((h, i) => <th key={i} scope="col">{h}</th>)}</tr></thead><tbody>{s.table.rows.map((r) => <tr key={r[0]}>{r.map((c, i) => (i ? <td key={i}>{c}</td> : <th key={i} scope="row">{c}</th>))}</tr>)}</tbody></table></div>}
           {s.items && <ul className="plain">{s.items.map((t) => <li key={t}><Rich t={t} /></li>)}</ul>}
         </section>)}
-        {trips.length > 0 && <><h2>{g.tripsHeading}</h2><div className="scroll"><table><thead><tr><th scope="col">Trip</th><th scope="col">Price</th></tr></thead><tbody>{trips.map((p) => <tr key={p.slug}><th scope="row"><Link href={pkgPath(p)}>{p.card_title}</Link></th><td>{priceText(p)}</td></tr>)}</tbody></table></div></>}
+        {trips.length > 0 && <><h2 id="go">{g.tripsHeading}</h2><div className="scroll"><table><thead><tr><th scope="col">Trip</th><th scope="col">Price</th></tr></thead><tbody>{trips.map((p) => <tr key={p.slug}><th scope="row"><Link href={pkgPath(p)}>{p.card_title}</Link></th><td>{priceText(p)}</td></tr>)}</tbody></table></div></>}
         <h2>Common questions</h2><Faq qs={g.qs} />
         <p className="fine">Written by Atlas Uganda Explorers in Jinja. Updated {day}. Sources: {g.sources.map(([n, u], i) => <span key={u}>{i > 0 && ', '}<a href={u} rel="noopener">{n}</a></span>)}. Roads, fees and water levels change, so check with us before you travel.</p>
       </div>

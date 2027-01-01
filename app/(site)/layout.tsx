@@ -2,10 +2,11 @@ import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import { fonts } from '@/app/fonts';
 import { Header } from '@/components/site/header';
+import { QuickBar } from '@/components/site/quickbar';
 import { Tracker } from '@/components/site/tracker';
 import { Logo } from '@/components/site/ui';
 import { getContent } from '@/lib/data';
-import { pkgPath } from '@/lib/format';
+import { pkgPath, unitText, usd } from '@/lib/format';
 import { guidePath, guides } from '@/lib/guides';
 import { nav, site } from '@/lib/site';
 import './site.css';
@@ -28,6 +29,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           <nav className="trips" aria-label="Trips"><h2>Trips</h2><div>{packages.map((p) => <Link key={p.slug} href={pkgPath(p)}>{p.card_title}</Link>)}</div></nav>
           <nav aria-label="Company"><h2>Company</h2>{nav.map(([u, t]) => <Link key={u} href={u}>{t}</Link>)}<Link href="/privacy">Privacy</Link><h2 className="next">Jinja guides</h2>{guides.map((g) => <Link key={g.slug} href={guidePath(g)}>{g.name}</Link>)}</nav>
         </div><p className="wrap fine">© {new Date().getFullYear()} {site.name}. Prices are in US dollars.</p></footer>
+        <QuickBar trips={packages.map((p) => ({ path: pkgPath(p), name: p.name, price: usd(p.price), unit: unitText(p) }))} />
         <Tracker />
       </body>
     </html>

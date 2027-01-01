@@ -51,7 +51,7 @@ legend{font-weight:600}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px}.facts dt{color:var(--mute);font-size:.95rem}.facts dd{font-size:1.45rem;font-weight:700}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:20px;align-items:start}
 .rank ol{display:grid;gap:6px;margin-top:12px}.rank li{position:relative;display:flex;justify-content:space-between;gap:16px;padding:7px 10px}.rank i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:#d3e9f2}.rank li>:not(i){position:relative}.rank span{overflow-wrap:anywhere}
-.scroll{overflow-x:auto}.trend .scroll{max-height:420px}table{width:100%;margin-top:8px;border-collapse:collapse}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--mute);font-weight:600;font-size:.9rem}:is(th,td):first-child{padding-left:0;text-align:left}
+.scroll{overflow-x:auto}.trend .scroll{max-height:420px}table{width:100%;margin-top:8px;border-collapse:collapse}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--mute);font-weight:600;font-size:.9rem}:is(th,td):first-child{padding-left:0;text-align:left}tfoot td{border-bottom:0;font-weight:700}
 
 .books,.pkgs{display:grid;gap:10px}.books>li{padding:0}
 .sum{display:grid;grid-template-columns:110px minmax(0,2fr) minmax(0,1fr) auto;gap:8px 20px;align-items:center;width:100%;padding:14px 18px;border:0;border-radius:14px;background:none;text-align:left}.sum:hover{background:var(--bg)}.sum small{display:block}.sum>:last-child{text-align:right}

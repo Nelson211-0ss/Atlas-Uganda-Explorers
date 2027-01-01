@@ -3,12 +3,17 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Trend, type Point } from '@/components/admin/chart';
 import { db, must, useLoad } from '@/lib/admin';
+import { usd } from '@/lib/format';
 
 type Totals = Record<'visitors' | 'visits' | 'views' | 'whatsapp' | 'call' | 'email' | 'bookings' | 'bookers', number> & { bounce: number | null; seconds: number | null };
+type Asked = { source: string | null; status: string; estimate: number | null };
 type Row = { name: string; visitors: number; views: number };
 type Stats = { now: number; since: string | null; current: Totals; previous: Totals; series: Point[]; trips: { slug: string; name: string; visitors: number; bookings: number }[] } & Record<'pages' | 'sources' | 'campaigns' | 'countries' | 'devices' | 'browsers' | 'systems', Row[]>;
 
 const ranges = [[1, 'Today'], [7, '7 days'], [30, '30 days'], [90, '90 days'], [365, '12 months']] as const;
+// Midnight in Kampala (three hours ahead of UTC all year) at the start of the period, as in site_stats
+const since = (days: number) => { const d = new Date(Date.now() + 3 * 36e5); d.setUTCHours(0, 0, 0, 0); return new Date(+d - (days - 1) * 864e5 - 3 * 36e5).toISOString(); };
+const won = (b: Asked) => b.status === 'confirmed' || b.status === 'completed';
 const num = (n: number) => n.toLocaleString('en-US');
 const time = (s: number | null) => (s === null ? 'None yet' : s < 60 ? `${s}s` : `${Math.floor(s / 60)}m ${s % 60}s`);
 const regions = new Intl.DisplayNames('en', { type: 'region' });
@@ -24,6 +29,18 @@ const Ranked = ({ title, rows, empty = 'Nothing yet.', label = (s) => s }: { tit
   const max = Math.max(1, ...rows.map((r) => r.visitors));
   return <section className="panel rank"><h2>{title}</h2>{rows.length ? <ol aria-label={`${title}, by visitors`}>{rows.map((r) => <li key={r.name}><i style={{ width: `${(r.visitors / max) * 100}%` }} /><span>{label(r.name)}</span><b>{num(r.visitors)}</b></li>)}</ol> : <p className="quiet">{empty}</p>}</section>;
 };
+
+// Joins visitor numbers to the booking list, so you can see which sources bring guests and not only visits.
+function Results({ sources, visitors, days, tick }: { sources: Row[]; visitors: number; days: number; tick: number }) {
+  const { data, error } = useLoad(async () => (await must(db.from('bookings').select('source,status,estimate').gte('created_at', since(days)).order('created_at', { ascending: false }).limit(1000))) as Asked[], [days, tick]);
+  const all = data ?? [], of = (name: string) => all.filter((b) => (b.source ?? 'Not known') === name);
+  const names = [...new Set([...sources.map((s) => s.name), ...all.map((b) => b.source ?? 'Not known')])];
+  const row = (name: string, people: number | undefined, bs: Asked[]) => <><td>{name}</td><td>{people === undefined ? '' : num(people)}</td><td>{num(bs.length)}</td><td>{num(bs.filter(won).length)}</td><td>{usd(bs.filter(won).reduce((t, b) => t + Number(b.estimate ?? 0), 0))}</td></>;
+  return <section className="panel"><h2>Which visitors become guests</h2>{error ? <p className="err">{error}</p> : !data ? <p className="quiet" role="status">Loading…</p> : <>
+    <div className="scroll"><table><thead><tr><th>Came from</th><th>Visitors</th><th>Booking requests</th><th>Confirmed</th><th>Confirmed value</th></tr></thead>
+      <tbody>{names.map((n) => <tr key={n}>{row(n, sources.find((s) => s.name === n)?.visitors, of(n))}</tr>)}</tbody><tfoot><tr>{row('Everyone', visitors, all)}</tr></tfoot></table></div>
+    <p className="quiet">A request counts as confirmed once you set it to Confirmed or Completed under <Link href="/admin/bookings">Bookings</Link>. The value is the website&apos;s estimate, not money received. People who only chat on WhatsApp are not in this table.</p></>}</section>;
+}
 
 export default function Overview() {
   const [days, setDays] = useState(30), [measure, setMeasure] = useState<'visitors' | 'views' | 'bookings'>('visitors');
@@ -45,9 +62,9 @@ export default function Overview() {
       <div><dt>Visitors who asked to book</dt><dd>{c.visitors ? `${((c.bookers / c.visitors) * 100).toFixed(1)}%` : 'None yet'}</dd></div>
       <div><dt>Contact taps</dt><dd>{num(taps)}</dd><small>WhatsApp {c.whatsapp}, calls {c.call}, email {c.email}</small></div>
     </dl>
+    <Results sources={s.sources} visitors={c.visitors} days={days} tick={c.bookings} />
     <section className="panel"><h2>Trips</h2><div className="scroll"><table><thead><tr><th>Trip</th><th>Visitors</th><th>Booking requests</th></tr></thead><tbody>{s.trips.map((t) => <tr key={t.slug}><td><Link href={`/admin/packages/${t.slug}`}>{t.name}</Link></td><td>{num(t.visitors)}</td><td>{num(t.bookings)}</td></tr>)}</tbody></table></div></section>
     <div className="grid2">
-      <Ranked title="Where visitors come from" rows={s.sources} />
       <Ranked title="Countries" rows={s.countries} label={country} />
       <Ranked title="Most visited pages" rows={s.pages} label={name} />
       <Ranked title="Devices" rows={s.devices} />
