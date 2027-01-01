@@ -1,9 +1,0 @@
-# Cloudflare Pages headers. Preview addresses stay out of search so only the main domain is indexed.
-https://:project.pages.dev/*
-  X-Robots-Tag: noindex
-
-https://:version.:project.pages.dev/*
-  X-Robots-Tag: noindex
-
-/images/*
-  Cache-Control: public, max-age=604800
